@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡DULCE NAOMI! 🦈💛</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffeb99;
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #ff3399;
+    }
+    .btn {
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-pink { background: #ff6699; }
+    .btn-blue { background: #3399ff; }
+    .countdown {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff3399;
+    }
+    .music-btn {
+      background: #66cc66;
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .music-btn:hover {
+      background: #57b957;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>¡DULCE NAOMI!</h1>
+    <p>Te invita a festejar mis tres años 🎉<br>
+       Fecha: 4 de octubre<br>
+       Misa: Convento de las Hermanitas Agustinas.<br>
+       1:00 pm<br>
+       Después de la ceremonia religiosa los espero en<br>
+       "Casa de mis abuelitos"
+    </p>
+
+    <a href="https://maps.app.goo.gl/xxxxx" class="btn btn-pink">📍 Ver ubicación de la Misa</a>
+    <a href="https://maps.app.goo.gl/yyyyy" class="btn btn-blue">📍 Ver ubicación de la Fiesta</a>
+
+    <div class="countdown" id="countdown"></div>
+
+    <!-- Botón de música -->
+    <button class="music-btn" onclick="toggleMusic(event)">🎵 Reproducir música</button>
+
+    <a href="https://www.freeiconspng.com/img/49185" title="Ver imagen en freeiconspng.com" target="_blank">
+      <img src="https://www.freeiconspng.com/uploads/high-resolution-baby-shark-png-clipart-16.png" 
+           width="350" 
+           alt="Baby Shark con arcoíris" />
+    </a>
+
+    <!-- Audio corregido -->
+    <audio id="bg-music" loop>
+      <source src="babyshark.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5
+    </audio>
+  </div>
+
+  <script>
+    // Contador regresivo
+    const countDownDate = new Date("Oct 4, 2025 13:00:00").getTime();
+    const countdownfunction = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML =
+        "⏳ " + days + " días " + hours + "h : " + minutes + "m : " + seconds + "s";
+      if (distance < 0) {
+        clearInterval(countdownfunction);
+        document.getElementById("countdown").innerHTML = "🎉 ¡Es hoy!";
+      }
+    }, 1000);
+
+    // Control de música
+    const music = document.getElementById("bg-music");
+    let isPlaying = false;
+
+    function toggleMusic(event) {
+      if (isPlaying) {
+        music.pause();
+        event.target.textContent = "🎵 Reproducir música";
+      } else {
+        music.play().catch(err => {
+          console.log("Error al reproducir:", err);
+        });
+        event.target.textContent = "⏸ Pausar música";
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>
